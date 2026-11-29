@@ -53,5 +53,36 @@ const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
     </header>
     <main><slot /></main>
     <Footer />
+    <script>
+      // Remember where this visitor came from, and hand it to any Kit form
+      // marked data-attribution as hidden custom fields (see lib/attribution).
+      import { STORAGE_KEY, touchFromVisit, nextTouch, signupFields, type Touch } from '../lib/attribution';
+
+      const now = Date.now();
+      let stored: Touch | null = null;
+      try {
+        stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      } catch {
+        stored = null;
+      }
+      const touch = nextTouch(stored, touchFromVisit(location.href, document.referrer, location.hostname, now), now);
+      try {
+        if (touch) localStorage.setItem(STORAGE_KEY, JSON.stringify(touch));
+        else localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        // Private mode or blocked storage: the form still gets this page's touch.
+      }
+
+      const fields = signupFields(touch);
+      document.querySelectorAll<HTMLFormElement>('form[data-attribution]').forEach((form) => {
+        for (const [name, value] of Object.entries(fields)) {
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = name;
+          input.value = value;
+          form.appendChild(input);
+        }
+      });
+    </script>
   </body>
 </html>

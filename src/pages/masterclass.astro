@@ -4,6 +4,9 @@ import Base from '../layouts/Base.astro';
 // Kit form 'masterclass-gate' — numeric form ID from its raw HTML embed,
 // same pattern as labs.astro (labs-landing = 9705434). Tag on submit:
 // masterclass_signup. Success behavior in Kit: redirect to /masterclass/watch.
+// data-attribution: Base.astro adds hidden fields[signup_*] inputs (the
+// visitor's last non-direct source), stored on the subscriber as Kit custom
+// fields signup_source / _medium / _campaign / _content / _landing.
 const KIT_FORM_ID = '9756893';
 const KIT_FORM_ACTION = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
 
@@ -35,7 +38,7 @@ const VIDEO_TITLE = "How To Be Recognized as a Leader Without Performing Extrove
         reach the #signup form below, so the same ask is repeated here inline.
         Distinct form ids so GA4's form_id shows which one converts. */}
     <div class="mc-inline-capture">
-      <form class="mc-inline-form" id="mc-signup-top" method="post" action={KIT_FORM_ACTION}>
+      <form class="mc-inline-form" id="mc-signup-top" method="post" action={KIT_FORM_ACTION} data-attribution>
         <label class="visually-hidden" for="mc_email_top">Email address</label>
         <input type="email" id="mc_email_top" name="email_address" required placeholder="you@example.com" />
         <button type="submit" class="btn-primary">Watch now →</button>
@@ -66,7 +69,7 @@ const VIDEO_TITLE = "How To Be Recognized as a Leader Without Performing Extrove
     <section id="signup" class="contact-form-section">
       <h2 class="home-section-label">Watch it free</h2>
       <p class="labs-next-reminder">Enter your email and the masterclass starts right away. {VIDEO_MINUTES} minutes, no slides.</p>
-      <form class="contact-form" id="mc-signup-main" method="post" action={KIT_FORM_ACTION}>
+      <form class="contact-form" id="mc-signup-main" method="post" action={KIT_FORM_ACTION} data-attribution>
         <div class="form-field">
           <label for="email_address">Email address</label>
           <input type="email" id="email_address" name="email_address" required placeholder="you@example.com" />
