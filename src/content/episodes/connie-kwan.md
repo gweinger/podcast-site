@@ -18,7 +18,7 @@ painPoints:
 - 9
 urls:
   youtube: https://youtu.be/TBJ1LIs-90Y
-  substack: https://powerfulintrovert.substack.com/publish/post/227116732
+  substack: https://www.powerfulintrovertpodcast.com/p/dont-pardon-the-interruption-executive
   apple: https://podcasts.apple.com/us/podcast/94-executive-presence-for-introverts-interrupting-isnt/id1794604735?i=1000804818883&uo=4
   spotify: https://open.spotify.com/episode/3SbfV7pJhWSNy9iHcHWC6x
 pullQuotes:
