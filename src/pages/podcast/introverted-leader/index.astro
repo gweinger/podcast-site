@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import SeriesSchema from '../../../components/SeriesSchema.astro';
 import { topicSlugForPillar, type EpisodeLike } from '../../../lib/pillars';
-import { recentEpisodes, cardImage, guestName, SHOW_COVER } from '../../../lib/episodes';
+import { recentEpisodes, latestEpisodeNumber, cardImage, guestName, SHOW_COVER } from '../../../lib/episodes';
 import { LINKS } from '../../../lib/links';
 import '../../../styles/bands.css';
 import '../../../styles/podcast.css';
@@ -16,6 +16,8 @@ const episodes = (await getCollection('episodes')).sort((a, b) => {
   return b.data.episode - a.data.episode;
 });
 const topicCount = (await getCollection('topics')).length;
+// Same as the home page: the latest episode number, not the count of episode pages.
+const episodeCount = latestEpisodeNumber(episodes as unknown as EpisodeLike[]);
 const headshotFiles = fs
   .readdirSync('public/headshots')
   .filter((f) => /\.(jpe?g|png|webp)$/i.test(f));
@@ -43,7 +45,7 @@ const schemaEpisodes = episodes.map((e) => ({
           <a class="btn-outline-light" href={LINKS.youtube}>YouTube</a>
           <a class="btn-outline-light" href={LINKS.newsletter}>Newsletter</a>
         </div>
-        <p class="show-stats">{episodes.length} episodes · {topicCount} topics</p>
+        <p class="show-stats">{episodeCount} episodes · {topicCount} topics</p>
       </div>
     </div>
   </section>
