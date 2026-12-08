@@ -1,0 +1,25 @@
+name = "gweinger-kit-welcome"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+# Cron only: no route and no workers.dev URL, so nothing can trigger a send from outside.
+workers_dev = false
+
+[triggers]
+crons = ["7 * * * *"]   # hourly, at :07
+
+# Failure alerts to Greg (verified Email Routing destination, as in workers/contact)
+[[send_email]]
+name = "SEND_EMAIL"
+destination_address = "gweinger@gmail.com"
+
+[vars]
+SIGNUP_TAG_ID = "21313427"     # masterclass_signup (applied by the masterclass-gate form)
+SEQUENCE_ID = "2847532"        # Masterclass Welcome: M1 is copied from here at send time
+PENDING_TAG_ID = "27041180"         # mc_welcome_pending
+WELCOMED_TAG_ID = "27041181"        # mc_welcomed
+TEST_TAG_ID = "27041182"       # mc_welcome_test (only gweinger@gmail.com)
+# Creator plan renews 2027-01-02 18:51 UTC; until then the sequence sends M1 itself.
+START_AT = "2027-01-02T18:52:00Z"
+DRY_RUN = "false"
+
+# Secret (not in this file): wrangler secret put KIT_API_KEY
