@@ -23,6 +23,7 @@ urls:
   youtube: https://youtu.be/LulDTYmVWe4
   apple: https://podcasts.apple.com/us/podcast/95-anti-fragile-why-slow-thinkers-win-when-everything/id1794604735?i=1000806130677&uo=4
   spotify: https://open.spotify.com/episode/6GebE7wslncft3UFJ7bKy4
+  substack: https://www.powerfulintrovertpodcast.com/p/e95-anti-fragile-leadership-and-the
 pullQuotes:
 - When you have an introverted leader in your group, my experience is when they might
   not speak much, but when they open their mouth, you better listen, because they
