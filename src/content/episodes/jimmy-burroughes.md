@@ -23,6 +23,7 @@ urls:
   youtube: https://youtu.be/-U5IPKlg_E0
   apple: https://podcasts.apple.com/us/podcast/96-executive-leadership-be-heard-before-the-loudest/id1794604735?i=1000807387916&uo=4
   spotify: https://open.spotify.com/episode/3LVhyZZdf2M6EfSFF3zd5l
+  substack: https://www.powerfulintrovertpodcast.com/p/executive-leadership-rewards-chaos
 pullQuotes:
 - I've got, five gold coins in my pocket and I spend every day giving my gold coins
   out to everybody, and at the end of the day, I'm quite poor.
